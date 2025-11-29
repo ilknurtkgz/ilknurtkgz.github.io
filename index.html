@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İlknur Tokgöz Portfolyo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1CB5E0 0%, #000851 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3em;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: -30px auto 0;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #004e92;
+            border-left: 5px solid #1CB5E0;
+            padding-left: 10px;
+            margin-top: 0;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            background: #eee;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        .experience-card {
+            background-color: #fdfdfd !important;
+            border-left-color: #1CB5E0 !important;
+            border-left: 5px solid #764ba2;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(118, 75, 162, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .experience-card:hover {
+            transform: translateX(15px);
+            box-shadow: -5px 5px 15px rgba(118, 75, 162, 0.2);
+            background-color: #f8f0ff;
+        }
+
+        .exp-title {
+            color: #0d47a1;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin: 0 0 5px 0;
+        }
+
+        .exp-role-date {
+            color: #0072ff !important;
+            font-weight: 600;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+
+        .custom-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .custom-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            color: #555;
+            background: none;
+            display: block;
+        }
+
+        .custom-list li::before {
+            content: "▸";
+            color: #1CB5E0 !important;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .info-box {
+            background-color: #fdfdfd !important;
+            border-left-color: #1CB5E0 !important;
+            border-left: 5px solid #764ba2;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 10px;
+            color: #4a4a4a;
+            line-height: 1.6;
+        }
+
+        .school-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .school-details {
+            font-size: 0.95em;
+            color: #333;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .skill-category {
+            flex: 1;
+            min-width: 200px;
+            background-color: #ffffff;
+            border-left: 5px solid #1CB5E0;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .skill-title {
+            color: #0d47a1;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: block;
+            font-size: 1.1em;
+        }
+
+        .skill-tag {
+            color: #0056b3;
+            background-color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #0277bd;
+            display: inline-block;
+            margin: 0 5px 10px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid #b3e5fc;
+            font-weight: 500;
+        }
+
+        .header-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn-pill {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-pill:hover {
+            background-color: white;
+            color: #000851;
+            transform: translateY(-3px);
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-pill i {
+            font-size: 1.1em;
+        }
+
+        .project-tags {
+            margin: 10px 0;
+        }
+
+        .tiny-tag {
+            font-size: 0.8em;
+            background-color: white;
+            color: #0072ff;
+            padding: 3px 10px;
+            border-radius: 15px;
+            border: 1px solid #b3e5fc;
+            margin-right: 5px;
+            display: inline-block;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .project-date {
+            font-size: 0.9em;
+            color: #888;
+            font-weight: 600;
+            white-space: nowrap; 
+        }
+
+        .label-bold {
+            font-weight: 700;
+            color: #0d47a1;
+            margin-right: 5px;
+        }
+        
+        .mb-2 { margin-bottom: 10px; }
+
+        .project-btn {
+            display: inline-block;
+            margin-top: 15px;
+            background-color: #1CB5E0;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .project-btn:hover {
+            background-color: #004e92;
+        }
+        
+        .project-btn i {
+            margin-right: 5px;
+        }
+
+        .cert-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #1CB5E0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: color 0.2s;
+        }
+
+        .cert-link:hover {
+            color: #004e92;
+            text-decoration: underline;
+        }
+
+        .language-row {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            gap: 20px;
+        }
+
+        .lang-name {
+            font-weight: bold;
+            color: #333;
+            min-width: 80px;
+        }
+
+        .progress-bg {
+            flex-grow: 1;
+            background-color: #e1f5fe;
+            height: 35px;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1CB5E0, #004e92);
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            padding-left: 20px;
+            color: white;
+            font-size: 0.9em;
+            font-weight: 600;
+            white-space: nowrap;
+            width: 0;
+            animation: fillBar 1.5s ease-out forwards;
+        }
+
+        
+        @keyframes fillBar {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: var(--target-width);
+            }
+        }
+        
+        .info-box, .experience-card, .skill-category, .language-row {
+            transition: all 0.3s ease;
+        }
+
+        .info-box:hover, .experience-card:hover, .skill-category:hover, .language-row:hover {
+            transform: translateX(15px);
+            
+            box-shadow: -5px 5px 15px rgba(28, 181, 224, 0.2); 
+            
+            background-color: #ebf8ff !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>İlknur Tokgöz</h1>
+        <p>Veri Analizi / İş Zekası / İş Analizi</p>
+
+        <div class="header-buttons">
+
+            <a href="mailto: ilknurtokgoz21@gmail.com" class="btn-pill">
+                <i class="fas fa-envelope"></i> E-mail
+            </a>
+
+            <a href="https://www.linkedin.com/in/ilknur-tokgz/" target="_blank" class="btn-pill">
+                <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+
+            <a href="https://github.com/ilknurtkgz" target="_blank" class="btn-pill">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+            <h2>👋 Hakkımda</h2>
+            <div class="info-box">
+                Sakarya Üniversitesi Yönetim Bilişim Sistemleri 4.sınıf öğrencisi olarak öğrenimime devam etmekteyim.
+                İş analizi ve veri analizi konularına ilgi duyuyor, bu alanda yetkinlik kazanarak kariyerime yön vermeyi
+                hedefliyorum.
+                Dinamik ekiplerde çalışarak analitik düşünme ve problem çözme becerilerimi kullanmayı ve iş süreçlerine
+                değer katmayı amaçlıyorum.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎓 Eğitim</h2>
+
+            <div class="info-box" style="margin-bottom: 15px;">
+                <span class="school-name">Sakarya Üniversitesi</span>
+                <span class="school-details"> <b>Yönetim Bilişim Sistemleri</b> | 2022 - Günümüz (4. Sınıf)</span>
+
+            </div>
+
+            <div class="info-box">
+                <span class="school-name">Atatürk Üniversitesi</span>
+                <span class="school-details"> <b>Bilgisayar Programcılığı</b> | 2023 - 2025</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>💼 Deneyim</h2>
+
+            <div class="experience-card">
+                <div class="exp-title">SAUTEK Teknoloji ve Ticaret A.Ş.</div>
+                <div class="exp-role-date">Proje Stajyeri | Temmuz 2025 - Ağustos 2025</div>
+
+                <p style="margin-top: 10px; color: #555;">
+                    - Sautek Teknoloji şirketinin iş süreçlerinin dijitalleştirilmesi üzerine çalıştık. <br>
+                    - Ekip arkadaşlarımla birlikte kurumsal web sitesi tasarımı ve geliştirmesi yaptık. <br>
+                    - Proje yönetimi ve ekip içi iletişim süreçlerinde aktif rol aldım.
+                </p>
+            </div>
+
+            <div class="experience-card">
+                <div class="exp-title">Sakarya Üniversitesi Veri Bilimi Topluluğu</div>
+                <div class="exp-role-date">Sosyal Medya ve Tasarım Ekip Üyesi | 2024 - 2025</div>
+
+                <p style="margin-top: 10px; color: #555;">
+                    - Topluluğun yönetim ekibinde ve etkinlik süreçleri yönetilmesinde görev aldım. <br>
+                    - Sosyal medya içerikleri tasarlama ve paylaşım planları oluşturulması. <br>
+                    - Veri bilimi farkındalığını artırmaya yönelik çalışmalara katkı sağlanmakta görev aldım.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <h2>🚀 Yetenekler</h2>
+
+            <div class="skills-container">
+
+                <div class="skill-category">
+                    <span class="skill-title">Programlama Dilleri</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">HTML & CSS</span>
+                </div>
+
+                <div class="skill-category">
+                    <span class="skill-title">Kütüphaneler</span>
+                    <span class="skill-tag">Pandas</span>
+                    <span class="skill-tag">NumPy</span>
+                    <span class="skill-tag">Matplotlib</span>
+                    <span class="skill-tag">Seaborn</span>
+                </div>
+
+                <div class="skill-category">
+                    <span class="skill-title">Araçlar</span>
+                    <span class="skill-tag">Microsoft Office</span>
+                    <span class="skill-tag">Power BI</span>
+                    <span class="skill-tag">Tableau</span>
+                    <span class="skill-tag">PyCharm</span>
+                    <span class="skill-tag">VS Code</span>
+                </div>
+
+                <div class="skill-category">
+                    <span class="skill-title">Proje Yönetimi</span>
+                    <span class="skill-tag">JIRA</span>
+                    <span class="skill-tag">Git & GitHub</span>
+                    <span class="skill-tag">Agile / Scrum</span>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>💻 Projeler</h2>
+
+            <div class="experience-card">
+                <div class="project-header">
+                    <div class="exp-title" style="margin:0;">Kişisel Portfolyo Web Sitesi</div>
+                    <span class="project-date">Kasım 2025 - Kasım 2025</span>
+                </div>
+
+                 <div class="project-tags">
+                    <span class="tiny-tag">HTML5</span>
+                    <span class="tiny-tag">CSS3</span>
+                    <span class="tiny-tag">GitHub Pages</span>
+                </div>
+
+                <p style="margin-top: 10px; color: #555;">
+                    Şu an görüntülediğiniz bu web sitesi HTML ve CSS kullanılarak tasarlanmıştır.
+                </p>
+            </div>
+
+            <div class="experience-card">
+                <div class="project-header">
+                    <div class="exp-title" style="margin:0;">B2B & B2C E-Ticaret Platformu</div>
+                    <span class="project-date">Kasım 2025 - Devam Ediyor</span>
+                </div>
+                
+                <div class="project-tags">
+                    <span class="tiny-tag">C# .NET</span>
+                    <span class="tiny-tag">ASP.NET Core MVC</span>
+                    <span class="tiny-tag">MSSQL</span>
+                    <span class="tiny-tag">Entity Framework</span>
+                </div>
+
+                <p style="margin-top: 10px; color: #555;">
+                    ERP sistemiyle entegre çalışan kapsamlı bir e-ticaret sitesi. <br>
+                    Kullanıcılar hem bireysel (B2C) hem kurumsal (B2B) alışveriş yapabilir. <br>
+                    Sepet yönetimi, ödeme sistemi ve dinamik stok takibi içerir.
+                </p>
+            </div>
+
+            <div class="experience-card">
+                <div class="project-header">
+                    <div class="exp-title" style="margin:0;">Müşteri Kayıp (Churn) Analizi</div>
+                    <span class="project-date">Ekim 2025 - Ekim 2025</span>
+                </div>
+                
+                <div class="project-tags">
+                    <span class="tiny-tag">Python</span>
+                    <span class="tiny-tag">Pandas</span>
+                    <span class="tiny-tag">LightGBM</span>
+                    <span class="tiny-tag">Machine Learning</span>
+                </div>
+
+                <p style="margin-top: 10px; color: #555;">
+                    Kaggle veri seti kullanılarak müşterilerin şirketi terk etme olasılıklarını tahmin eden bir makine öğrenmesi modelini ekip arkadaşımla birlikte hazırladık. <br>
+                    Veri temizleme, özellik mühendisliği (Feature Engineering) ve model optimizasyonu yapıldı.
+                </p>
+            </div>
+
+            <div class="experience-card">
+                
+                <div class="project-header">
+                    <div class="exp-title" style="margin:0;">Sistem Analizi ve Tasarımı Projesi</div>
+                    <span class="project-date">Mart 2025 - Mayıs 2025</span>
+                </div>
+
+                <div class="project-tags" style="margin-top: 10px;">
+                    <span class="tiny-tag">Proje Yönetimi</span>
+                    <span class="tiny-tag">ER Diyagramları</span>
+                    <span class="tiny-tag">Gereksinim</span>
+                    <span class="tiny-tag">Analiz</span>
+                </div>
+                
+                <p style="color: #555; margin: 15px 0;">
+                    Sistem Analizi ve Tasarımı dersi kapsamında yapılmıştır.
+                </p>
+
+                <div style="color: #555; margin-bottom: 15px;">
+                    <p class="mb-2">
+                        <span class="label-bold">Rol:</span> Proje Yöneticisi
+                    </p>
+                    <p>
+                        <span class="label-bold">Amaç:</span> Otizmli çocuklar ve ebeveynleri için destek uygulaması tasarımı
+                    </p>
+                </div>
+
+                <div style="color: #555;">
+                    <span class="label-bold">Yaptıklarım:</span>
+                    
+                    <p style="margin-top: 5px; line-height: 1.6;">
+                        - Gereksinim toplama ve analiz sürecini yönettim.<br>
+                        - İş kırılımı, Gantt şeması ve risk analiz dokümanlarını hazırladım.<br>
+                        - Bağlam diyagramı, kullanıcı akış diagramları ve süreç modelleri oluşturdum.<br>
+                        - Veri tabanı tasarımı için kavramsal, mantıksal ve fiziksel ER modellerini geliştirdim.
+                    </p>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                
+                <div class="project-header">
+                    <div class="exp-title" style="margin:0;">Veri Tabanı ve Veri Tabanı Yönetimi Sistemleri Projesi</div>
+                    <span class="project-date">Aralık 2024 - Aralık 2024</span>
+                </div>
+
+                <div class="project-tags" style="margin-top: 10px;">
+                    <span class="tiny-tag">MsSQL</span>
+                    <span class="tiny-tag">İlişkisel Veri Tabanı</span>
+                    <span class="tiny-tag">Veri Tabanı Yönetimi</span>
+                    <span class="tiny-tag">SQL Sorgu</span>
+                </div>
+                
+                <p style="color: #555; margin: 15px 0;">
+                    Veri Tabanı ve Veri Tabanı Yönetimi Sistemleri dersi kapsamında yapılmıştır.
+                </p>
+
+                <div style="color: #555; margin-bottom: 15px;">
+                    <p class="mb-2">
+                        <span class="label-bold">Rol:</span>  Veri Tabanı Tasarımcısı
+                    </p>
+                    <p>
+                        <span class="label-bold">Amaç:</span> Veri Tabanı ve Veri Tabanı Yönetimi Sistemleri dersi kapsamında öğrenilenleri pekiştirmek.
+                    </p>
+                </div>
+
+                <div style="color: #555;">
+                    <span class="label-bold">Yaptıklarım:</span>
+                    
+                    <p style="margin-top: 5px; line-height: 1.6;">
+                        - İlişkisel veri tabanı tasarımını oluşturdum. <br>
+                        - Tabloları, ilişkileri ve veri tiplerini tanımladım. <br>
+                        - Veri ekleme, güncelleme ve silme işlemlerini gerçekleştirdim. <br>
+                        - İstenen raporlar için JOIN, GROUP BY, Aggregate Functions içeren SQL sorgularını yazdım.
+
+                    </p>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                
+                <div class="project-header">
+                    <div class="exp-title" style="margin:0;">Gereksinim Yönetimi Projesi</div>
+                    <span class="project-date">Mayıs 2024 - Mayıs 2024</span>
+                </div>
+
+                <div class="project-tags" style="margin-top: 10px;">
+                    <span class="tiny-tag">Wireframe</span>
+                    <span class="tiny-tag">Usecase diyagramı</span>
+                    <span class="tiny-tag">User Story</span>
+                    <span class="tiny-tag">Kabul Kriteri</span>
+                    <span class="tiny-tag">Kabul Testi</span>
+                </div>
+                
+                <p style="color: #555; margin: 15px 0;">
+                    Gereksinim Yönetimi dersi kapsamında yapılmıştır.
+                </p>
+
+                <div style="color: #555; margin-bottom: 15px;">
+                    <p class="mb-2">
+                        <span class="label-bold">Rol:</span>  İş Analisti
+                    </p>
+                    <p>
+                        <span class="label-bold">Amaç:</span> Spotify uygulamasının gereksinim analizi üzerine kapsamlı bir proje gerçekleştirdik.
+                    </p>
+                </div>
+
+                <div style="color: #555;">
+                    <span class="label-bold"> Proje kapsamında yaptıklarımız: </span>
+                    
+                    <p style="margin-top: 5px; line-height: 1.6;">
+                        - Fonksiyonel ve fonksiyonel olmayan gereksinim analizi <br>
+                        - Usecase diyagramı ve formları <br>
+                        - Kullanıcı hikayeleri <br>
+                        - Story map <br>
+                        - Wireframe tasarımı <br>
+                        - Kabul kriterleri ve kabul testleri yazılması
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <h2>📜 Sertifikalar</h2>
+
+            <div class="experience-card">
+                <div class="exp-title">Uygulamalarla SQL Öğreniyorum</div>
+                
+                <div class="exp-role-date">BTK Akademi | Ekim 2025</div>
+                
+                <p style="margin: 0; color: #555; font-size: 0.95em;">
+                    BTK akademi web sitesi üzerinden SQL eğitimi aldım.
+                </p>
+            </div>
+
+            <div class="experience-card">
+                <div class="exp-title">Makine Öğrenmesi 101</div>
+                <div class="exp-role-date">Türkcell Geleceği Yazanlar | Aralık 2024</div>
+                
+                <p style="margin: 0; color: #555; font-size: 0.95em;">
+                    Geleceği yazanlar web sitesi üzerinden online olarak makine öğrenmesi giriş eğitimi aldım.
+                </p>
+            </div>
+
+            <div class="experience-card">
+                <div class="exp-title"> Python Programlama 101 - 201 - 301 - 401 </div>
+                <div class="exp-role-date">Türkcell Geleceği Yazanlar | Aralık 2024</div>
+                
+                <p style="margin: 0; color: #555; font-size: 0.95em;">
+                    Geleceği yazanlar web sitesi üzerinden online olarak Python eğitimi aldım.
+                </p>
+            </div>
+
+            <div class="experience-card">
+                <div class="exp-title"> Python Programlama Dili </div>
+                <div class="exp-role-date">BTK Akademi | Ekim 2024</div>
+                
+                <p style="margin: 0; color: #555; font-size: 0.95em;">
+                    BTK Akademi’den online olarak Python eğitimi aldım. 
+                </p>
+            </div>
+
+            <div class="experience-card">
+                <div class="exp-title"> Hi-Kod 2.0 Veri Bilimi ve Yapay Zeka Atölyesi </div>
+                <div class="exp-role-date">Kodluyoruz | Nisan 2024 - Temmuz 2024 </div>
+                
+                <p style="margin: 0; color: #555; font-size: 0.95em;">
+                    Kodluyoruz tarafından düzenlenen Veri Bilimi ve Yapay Zeka Atölyesine kabul aldım ve atölye sürecini tamamladım.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <h2><i class="fas fa-language" style="margin-right:10px;"></i> Diller</h2>
+
+            <div class="language-row">
+                <span class="lang-name">İngilizce</span>
+
+                <div class="progress-bg">
+                    <div class="progress-fill" style="--target-width: 50%;">
+                        B1 (B1 kursu devam ediyor)
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2025 - Tüm Hakları Saklıdır.
+    </div>
+
+</body>
+
+</html>
